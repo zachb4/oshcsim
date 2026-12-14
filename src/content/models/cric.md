@@ -15,7 +15,7 @@ printerBed: Fits any desktop printer. Each trachea is 84 mm long.
 cost:
   printed: About 18 to 20 cm³ per trachea, roughly 15 to 25 g of filament. Well under $1 each.
 downloads:
-  - { label: Print files (standard and wide tracheas), host: github, tag: cric-v1, file: oshcsim-cric-trachea-v1.zip, size: 70 KB }
+  - { label: Print files (standard and wide tracheas), host: site, file: oshcsim-cric-trachea-v1.zip, size: 70 KB }
 glb: cric.glb
 image: cric.jpg
 imageAlt: Rendering of the standard and wide replacement tracheas, two short tubes with an opening at the front, on a green cutting mat with a millimetre ruler.

@@ -20,8 +20,8 @@ cost:
     - { item: Simulated organs and simulated skin, note: Cost varies. }
     - { item: Isopropyl alcohol (99%), note: For rinsing the prints. }
 downloads:
-  - { label: Print files (three STL parts and the poster), host: github, tag: edt-v6-v10, file: oshcsim-edt-v6-v10.zip, size: 24 MB }
-  - { label: Poster (2024), host: github, tag: edt-v6-v10, file: oshcsim-edt-poster-2024.pdf, size: 8.4 MB }
+  - { label: Print files (three STL parts and the poster), host: site, file: oshcsim-edt-v6-v10.zip, size: 24 MB }
+  - { label: Poster (2024), host: site, file: oshcsim-edt-poster-2024.pdf, size: 8.4 MB }
   - { label: STEP file of the mounted bottom half, host: drive, url: "https://drive.google.com/drive/folders/1A1caMr1GpQnpSHEjVIO8_GJx2siYOrMv?usp=sharing", size: 419 MB, note: Editable CAD for adapting the mount. }
   - { label: Thingiverse listing, host: thingiverse, url: "https://www.thingiverse.com/thing:6764045" }
 glb: edt.glb

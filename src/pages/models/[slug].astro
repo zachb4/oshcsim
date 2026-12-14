@@ -14,9 +14,9 @@ const { Content } = await render(model);
 const pageUrl = `${site.url}/models/${model.id}/`;
 const year = d.updated.getFullYear();
 const [a, b, c] = d.largestPart.mm;
-const hostName = { github: 'GitHub', drive: 'Google Drive', thingiverse: 'Thingiverse', nih3d: 'NIH 3D', other: 'Link' } as const;
-const downloads = d.downloads.map((x) => ({ ...x, href: x.host === 'github' && x.tag && x.file ? releaseUrl(x.tag, x.file) : x.url! }));
-const primary = downloads.find((x) => x.host === 'github') ?? downloads[0];
+const hostName = { site: 'Download', github: 'GitHub', drive: 'Google Drive', thingiverse: 'Thingiverse', nih3d: 'NIH 3D', other: 'Link' } as const;
+const downloads = d.downloads.map((x) => ({ ...x, href: x.host === 'site' && x.file ? `/downloads/${x.file}` : x.host === 'github' && x.tag && x.file ? releaseUrl(x.tag, x.file) : x.url! }));
+const primary = downloads.find((x) => x.host === 'site' || x.host === 'github') ?? downloads[0];
 const authors = d.authors.join(', ');
 const citation = d.citation ?? `${d.authors.map((n) => { const p = n.split(' '); return `${p.at(-1)} ${p.slice(0, -1).map((q) => q[0]).join('')}`; }).join(', ')}. ${d.title}, version ${d.version}. ${site.name}; ${year}. Available from: ${pageUrl}`;
 const bibtex = d.bibtex ?? `@misc{oshcsim-${model.id},
@@ -83,7 +83,7 @@ const jsonld = {
           {downloads.map((x) => (
             <li>
               <a href={x.href} data-goatcounter-click={`download-${model.id}-${x.file ?? x.host}`} data-goatcounter-title={x.label}>{x.label}</a>
-              <span class="muted small"> {hostName[x.host]}{x.size && `, ${x.size}`}</span>
+              <span class="muted small"> {x.host === 'site' ? `${x.file?.split('.').pop()?.toUpperCase()}${x.size ? `, ${x.size}` : ''}` : `${hostName[x.host]}${x.size ? `, ${x.size}` : ''}`}</span>
               {x.note && <div class="muted small">{x.note}</div>}
             </li>
           ))}

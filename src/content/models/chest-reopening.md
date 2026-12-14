@@ -18,7 +18,7 @@ cost:
     - { item: Sternal wire, note: For wiring the halves back together. }
     - { item: Simulated skin, note: Cost varies. }
 downloads:
-  - { label: Print files at life size (left, right and both halves), host: github, tag: chest-reopening-v1, file: oshcsim-chest-reopening-v1.zip, size: 7 MB, note: Already scaled to 12% of the original export. }
+  - { label: Print files at life size (left, right and both halves), host: site, file: oshcsim-chest-reopening-v1.zip, size: 7 MB, note: Already scaled to 12% of the original export. }
   - { label: Original files, host: drive, url: "https://drive.google.com/drive/folders/108Cu8E85LAPyYRIRi7OTX_INbMMO7KXY?usp=sharing", note: "These open very large in a slicer. Scale them to 12% before printing." }
   - { label: Thingiverse listing, host: thingiverse, url: "https://www.thingiverse.com/thing:6291679" }
 glb: chest-reopening.glb

@@ -14,7 +14,7 @@ It is a static site built with [Astro](https://astro.build) and hosted free on G
 | 3D previews | `public/models/<slug>.glb` |
 | Site settings (form link, analytics, prices, repo) | `src/data/site.ts` |
 | Page layouts and styles | `src/layouts/`, `src/components/`, `src/styles/global.css` |
-| Download files | GitHub Releases (not in the repository) |
+| Download files | `public/downloads/` |
 
 ## Add a model
 
@@ -22,7 +22,7 @@ It is a static site built with [Astro](https://astro.build) and hosted free on G
 2. Fill in the fields at the top. The template below lists every field.
 3. Write the page text under the `---` line, using `## Intended use`, `## Setup overview` and `## Known limitations` as headings.
 4. Put the main image in `public/images/models/` and any photos in `public/images/<new-slug>/`.
-5. Upload the print files to a release (see below) and put the same tag and file name in `downloads`.
+5. Put the print files in `public/downloads/` and list them under `downloads`.
 6. Commit and push. The site updates in a minute or two.
 
 To hide a model without deleting it, set `draft: true`.
@@ -48,7 +48,7 @@ cost:
   other:
     - { item: Rubber bands, note: About $14 for a box of 950. }
 downloads:
-  - { label: Print files, host: github, tag: new-slug-v1, file: oshcsim-new-slug-v1.zip, size: 3 MB }
+  - { label: Print files, host: site, file: oshcsim-new-slug-v1.zip, size: 3 MB }
   - { label: Thingiverse listing, host: thingiverse, url: "https://www.thingiverse.com/thing:0000000" }
 glb: new-slug.glb            # optional 3D preview
 image: new-slug.jpg
@@ -65,15 +65,13 @@ todo: [Anything still to confirm. Not shown on the site.]
 
 Put photos in `public/images/<slug>/` (JPEG, about 1600 px on the long side) and list them under `gallery` in the model's file. Do not publish photos of identifiable people without their permission.
 
-## Download files and GitHub Releases
+## Download files
 
-Print files are attached to GitHub releases, not committed to the repository, which keeps it small and gives download counts. To publish or update a model's files:
+Print files live in `public/downloads/` and are served by the site at `https://oshcsim.com/downloads/<file>`. To add or update one, put the file there and list it in the model's Markdown as `{ label: ..., host: site, file: <file name>, size: ... }`. Give updated files a new name with the version in it, so old links never serve the wrong version.
 
-```sh
-scripts/publish-release.sh <tag> "<title>" path/to/file.zip [more files]
-```
+GitHub refuses files over 100 MB, so very large files (such as the clamshell STEP file) stay on Google Drive with `host: drive` and a `url`.
 
-The download buttons on the site link to `https://github.com/zachb4/oshcsim/releases/download/<tag>/<file>`, so the tag and file name in the model's Markdown must match.
+If the files ever outgrow the repository, they can move to GitHub Releases instead: `scripts/publish-release.sh` uploads them, and `host: github` with a `tag` points the download button there.
 
 ## Analytics
 

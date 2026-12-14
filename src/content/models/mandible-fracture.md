@@ -21,7 +21,7 @@ cost:
     - { item: Stretch membrane and binder clips, note: For the face shroud. A few dollars. }
     - { item: Arch bars, wire, plates and screws, note: Clinical hardware or the printable stand-ins included in the files. }
 downloads:
-  - { label: Print files (15 STL parts, figures and README), host: github, tag: mandible-fracture-v0.1, file: oshcsim-mandible-fracture-v0.1.zip, size: 4.3 MB }
+  - { label: Print files (15 STL parts, figures and README), host: site, file: oshcsim-mandible-fracture-v0.1.zip, size: 4.3 MB }
 glb: mandible-fracture.glb
 image: mandible-fracture.jpg
 imageAlt: Rendering of the mandible fracture simulator, a skull's upper jaw and a three-piece lower jaw mounted on a slate base plate, on a green cutting mat with a millimetre ruler.

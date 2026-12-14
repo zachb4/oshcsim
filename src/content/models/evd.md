@@ -21,7 +21,7 @@ cost:
     - { item: Unflavoured gelatin, note: About 15 g per brain cap. }
     - { item: "Plastic wrap, food colouring, small water balloons (optional)", note: Dura, ventricle fluid and pressurised targets. }
 downloads:
-  - { label: Print files (8 STL parts, figures and README), host: github, tag: evd-v0.1, file: oshcsim-evd-trainer-v0.1.zip, size: 2.4 MB }
+  - { label: Print files (8 STL parts, figures and README), host: site, file: oshcsim-evd-trainer-v0.1.zip, size: 2.4 MB }
 glb: evd.glb
 image: evd.jpg
 imageAlt: Rendering of the burr hole and EVD trainer, a skull on a slate base with a pale frontal bone insert and small pegs, on a green cutting mat with a millimetre ruler.

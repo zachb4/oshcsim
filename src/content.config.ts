@@ -25,9 +25,9 @@ const models = defineCollection({
     }),
     downloads: z.array(z.object({
       label: z.string(),
-      host: z.enum(['github', 'drive', 'thingiverse', 'nih3d', 'other']),
+      host: z.enum(['site', 'github', 'drive', 'thingiverse', 'nih3d', 'other']),
       tag: z.string().optional(),        // GitHub release tag, for host: github
-      file: z.string().optional(),       // file name in that release
+      file: z.string().optional(),       // file name in /public/downloads (host: site) or in the release (host: github)
       url: z.string().url().optional(),  // for every other host
       size: z.string().optional(),
       note: z.string().optional(),
