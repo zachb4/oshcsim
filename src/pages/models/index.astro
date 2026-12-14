@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ModelRow from '../../components/ModelRow.astro';
+const models = (await getCollection('models', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const specialties = [...new Set(models.flatMap((m) => m.data.specialties))].sort();
+const methods = [...new Set(models.map((m) => m.data.printMethod))].sort();
+---
+<Base title="Models" description="All OSHCS simulation models, filterable by specialty and print method." current="models">
+  <div class="wrap">
+    <header class="intro">
+      <h1>Models</h1>
+      <p class="lead">Each model is free to download, print and adapt for non-commercial teaching.</p>
+    </header>
+
+    <form class="filters" aria-label="Filter models" onsubmit="return false">
+      <label>Specialty
+        <select id="f-spec">
+          <option value="">All specialties</option>
+          {specialties.map((s) => <option value={s}>{s}</option>)}
+        </select>
+      </label>
+      <label>Print method
+        <select id="f-method">
+          <option value="">Any method</option>
+          {methods.map((s) => <option value={s}>{s}</option>)}
+        </select>
+      </label>
+      <p class="count muted small" id="f-count" aria-live="polite">{models.length} models</p>
+    </form>
+
+    <div id="list">
+      {models.map((m) => <ModelRow model={m} headingLevel="h2" />)}
+    </div>
+    <p id="f-empty" class="empty" hidden>No models match those filters yet. <a href="/request/">Request one</a>.</p>
+  </div>
+</Base>
+
+<script is:inline>
+{
+  const spec = document.getElementById('f-spec');
+  const method = document.getElementById('f-method');
+  const rows = [...document.querySelectorAll('#list .row')];
+  const count = document.getElementById('f-count');
+  const empty = document.getElementById('f-empty');
+  const apply = () => {
+    let n = 0;
+    for (const r of rows) {
+      const ok = (!spec.value || r.dataset.specialties.split('|').includes(spec.value)) && (!method.value || r.dataset.method === method.value);
+      r.hidden = !ok; if (ok) n++;
+    }
+    count.textContent = n === 1 ? '1 model' : n + ' models';
+    empty.hidden = n > 0;
+  };
+  spec.addEventListener('change', apply);
+  method.addEventListener('change', apply);
+}
+</script>
+
+<style>
+  .intro { padding-top: 40px; margin-bottom: 24px; }
+  .intro .lead { margin-top: 12px; max-width: 52ch; }
+  .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 24px; margin-bottom: 8px; }
+  .filters label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+  .filters select { font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; min-height: 44px; padding: 0 12px; min-width: 220px; }
+  .count { margin: 0 0 12px; }
+  .empty { padding: 28px 0; border-top: 1px solid var(--rule); }
+</style>

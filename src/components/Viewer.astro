@@ -1,0 +1,62 @@
+---
+// Shows the to-scale mat image first. The 3D viewer (about 1 MB) loads only when the visitor asks for it.
+interface Props { image: string; alt: string; glb?: string; title: string }
+const { image, alt, glb, title } = Astro.props;
+---
+<figure class="viewer">
+  <div class="stage mat" data-glb={glb ? `/models/${glb}` : undefined} data-title={title}>
+    <img src={`/images/models/${image}`} alt={alt} width="1600" height="1000" fetchpriority="high" />
+  </div>
+  <figcaption class="cap">
+    <span class="muted small note" data-2d="Shown on a 10 mm grid at true scale." data-3d="Drag to rotate. Scroll or pinch to zoom.">Shown on a 10 mm grid at true scale.</span>
+    {glb && <button type="button" class="button quiet open3d">View in 3D</button>}
+  </figcaption>
+</figure>
+<script is:inline>
+{
+  const btn = document.currentScript.previousElementSibling.querySelector('.open3d');
+  const stage = document.currentScript.previousElementSibling.querySelector('.stage');
+  const note = document.currentScript.previousElementSibling.querySelector('.note');
+  const say = (is3d) => { if (note) note.textContent = is3d ? note.dataset['3d'] : note.dataset['2d']; };
+  if (btn && stage) {
+    btn.addEventListener('click', async () => {
+      if (stage.querySelector('model-viewer')) {
+        const mv = stage.querySelector('model-viewer'); const showing = !mv.hidden;
+        mv.hidden = showing; stage.querySelector('img').hidden = !showing;
+        btn.textContent = showing ? 'View in 3D' : 'Show picture';
+        say(!showing);
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Loading 3D preview…';
+      try {
+        const base = document.documentElement.dataset.base || '';
+        await import(base + '/js/model-viewer.min.js');
+        const mv = document.createElement('model-viewer');
+        mv.setAttribute('src', base + stage.dataset.glb);
+        mv.setAttribute('alt', '3D preview of the ' + stage.dataset.title + ' that you can rotate and zoom');
+        mv.setAttribute('camera-controls', '');
+        mv.setAttribute('touch-action', 'pan-y');
+        mv.setAttribute('shadow-intensity', '0.6');
+        mv.setAttribute('exposure', '0.85');
+        mv.setAttribute('tone-mapping', 'neutral');
+        mv.setAttribute('environment-image', 'neutral');
+        mv.setAttribute('interaction-prompt', 'none');
+        stage.querySelector('img').hidden = true;
+        stage.appendChild(mv);
+        btn.textContent = 'Show picture';
+        say(true);
+      } catch (e) {
+        btn.textContent = 'The 3D preview could not load';
+      }
+      btn.disabled = false;
+    });
+  }
+}
+</script>
+<style>
+  .viewer { margin: 0; }
+  .stage { aspect-ratio: 16 / 10; position: relative; }
+  .stage img { width: 100%; height: 100%; object-fit: cover; }
+  .stage :global(model-viewer) { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+  .cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; }
+</style>

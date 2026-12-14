@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Request a model" description="Suggest a procedure trainer you would like to see on OSHCS, or send feedback about the site." current="request">
+  <div class="wrap narrow">
+    <header class="intro">
+      <h1>Request a model</h1>
+      <p class="lead">Tell us which procedure you want to teach and what you use now. Requests help decide what gets designed next. You can also use this form for feedback about the site or a model.</p>
+    </header>
+    <p><a class="button" href={site.requestForm} data-goatcounter-click="request-form-open">Open the request form</a></p>
+    <p class="muted small">The form opens in Google Forms. If it does not appear below, use the button above.</p>
+    <div class="frame">
+      <iframe src={`${site.requestForm}?embedded=true`} title="Model request and feedback form" loading="lazy"></iframe>
+    </div>
+  </div>
+</Base>
+<style>
+  .narrow { max-width: 820px; }
+  .intro { padding-top: 40px; margin-bottom: 20px; }
+  .intro .lead { margin-top: 12px; max-width: 58ch; }
+  .frame { margin-top: 24px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; }
+  iframe { display: block; width: 100%; height: 1100px; border: 0; }
+</style>

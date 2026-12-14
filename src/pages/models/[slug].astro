@@ -1,0 +1,183 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Viewer from '../../components/Viewer.astro';
+import { site, releaseUrl } from '../../data/site';
+
+export async function getStaticPaths() {
+  const models = await getCollection('models', ({ data }) => !data.draft);
+  return models.map((m) => ({ params: { slug: m.id }, props: { model: m } }));
+}
+const { model } = Astro.props;
+const d = model.data;
+const { Content } = await render(model);
+const pageUrl = `${site.url}/models/${model.id}/`;
+const year = d.updated.getFullYear();
+const [a, b, c] = d.largestPart.mm;
+const hostName = { github: 'GitHub', drive: 'Google Drive', thingiverse: 'Thingiverse', nih3d: 'NIH 3D', other: 'Link' } as const;
+const downloads = d.downloads.map((x) => ({ ...x, href: x.host === 'github' && x.tag && x.file ? releaseUrl(x.tag, x.file) : x.url! }));
+const primary = downloads.find((x) => x.host === 'github') ?? downloads[0];
+const authors = d.authors.join(', ');
+const citation = d.citation ?? `${d.authors.map((n) => { const p = n.split(' '); return `${p.at(-1)} ${p.slice(0, -1).map((q) => q[0]).join('')}`; }).join(', ')}. ${d.title}, version ${d.version}. ${site.name}; ${year}. Available from: ${pageUrl}`;
+const bibtex = d.bibtex ?? `@misc{oshcsim-${model.id},
+  author = {${d.authors.join(' and ')}},
+  title  = {${d.title}},
+  note   = {Version ${d.version}. ${site.name}},
+  year   = {${year}},
+  url    = {${pageUrl}}
+}`;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.title, description: d.summary, url: pageUrl,
+  license: site.licence.url, author: d.authors.map((n) => ({ '@type': 'Person', name: n })), version: d.version,
+  image: `${site.url}/images/models/${d.image}`, ...(d.source ? { isBasedOn: d.source.url } : {}),
+};
+---
+<Base title={d.title} description={d.summary} image={`/images/models/${d.image.replace(/\.jpg$/, '-og.jpg')}`} current="models">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonld)} />
+  <div class="wrap">
+    <nav class="crumbs small" aria-label="Breadcrumb"><a href="/models/">Models</a></nav>
+    <header class="intro">
+      <h1>{d.title}</h1>
+      {d.status === 'prototype' && <p class="status"><span class="badge">Prototype, not yet test-printed</span></p>}
+      <p class="lead">{d.summary}</p>
+    </header>
+
+    <div class="top">
+      <Viewer image={d.image} alt={d.imageAlt} glb={d.glb} title={d.title.toLowerCase()} />
+      <aside class="panel" aria-label="Key facts">
+        <dl>
+          <div><dt>Trains</dt><dd>{d.procedure}</dd></div>
+          <div><dt>For</dt><dd>{d.audience}</dd></div>
+          <div><dt>Specialty</dt><dd>{d.specialties.join(', ')}</dd></div>
+          <div><dt>Print method</dt><dd>{d.printMethod}</dd></div>
+          <div><dt>Largest part</dt><dd>{d.largestPart.name}, {a} x {b} x {c} mm</dd></div>
+          <div><dt>Version</dt><dd>{d.version}</dd></div>
+          <div><dt>Licence</dt><dd><a href={site.licence.url}>{site.licence.name}</a></dd></div>
+        </dl>
+        {primary && (
+          <a class="button wide" href={primary.href} data-goatcounter-click={`download-${model.id}-${primary.file ?? primary.host}`} data-goatcounter-title={primary.label}>
+            Download print files{primary.size && <span class="sz"> ({primary.size})</span>}
+          </a>
+        )}
+      </aside>
+    </div>
+
+    <div class="body">
+      <div class="prose">
+        <Content />
+
+        <h2 id="materials">Materials and cost</h2>
+        <p>{d.printerBed}</p>
+        <table class="mats">
+          <thead><tr><th scope="col">Item</th><th scope="col">Estimate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Printed parts</th><td>{d.cost.printed}</td></tr>
+            {d.cost.perLearner && <tr><th scope="row">Per learner</th><td>{d.cost.perLearner}</td></tr>}
+            {d.cost.other.map((o) => <tr><th scope="row">{o.item}</th><td>{o.note}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="muted small">All figures are estimates. Filament is priced at {site.prices.pla} and standard resin at {site.prices.resin}, checked {site.prices.checked}.</p>
+
+        <h2 id="downloads">Downloads</h2>
+        <ul class="dl">
+          {downloads.map((x) => (
+            <li>
+              <a href={x.href} data-goatcounter-click={`download-${model.id}-${x.file ?? x.host}`} data-goatcounter-title={x.label}>{x.label}</a>
+              <span class="muted small"> {hostName[x.host]}{x.size && `, ${x.size}`}</span>
+              {x.note && <div class="muted small">{x.note}</div>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {d.gallery.length > 0 && (
+        <section class="gallery" aria-labelledby="gallery-h">
+          <h2 id="gallery-h">Images</h2>
+          <div class="shots">
+            {d.gallery.map((g) => (
+              <figure>
+                <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                <figcaption class="small muted">{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="prose">
+        <h2 id="credits">Credits and source</h2>
+        <p>Designed by {authors}.</p>
+        {d.source && (
+          <p>Derived from <a href={d.source.url}>{d.source.title}</a> on NIH 3D, by {d.source.by}, licensed {d.source.licence}. Changes were made.</p>
+        )}
+
+        <h2 id="cite">How to cite</h2>
+        <div class="cite">
+          <p id={`cite-${model.id}`}>{citation}</p>
+          <button type="button" class="button quiet copy" data-copy={`cite-${model.id}`}>Copy citation</button>
+        </div>
+        <details>
+          <summary>BibTeX</summary>
+          <pre id={`bib-${model.id}`}><code>{bibtex}</code></pre>
+          <button type="button" class="button quiet copy" data-copy={`bib-${model.id}`}>Copy BibTeX</button>
+        </details>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script is:inline>
+{
+  for (const b of document.querySelectorAll('button.copy')) {
+    b.addEventListener('click', async () => {
+      const text = document.getElementById(b.dataset.copy)?.textContent?.trim() || '';
+      const label = b.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select the text to copy it'; }
+      setTimeout(() => { b.textContent = label; }, 2200);
+    });
+  }
+}
+</script>
+
+<style>
+  .crumbs { padding-top: 28px; }
+  .intro { margin: 12px 0 28px; }
+  .intro h1 { max-width: 20ch; }
+  .status { margin: 12px 0 0; }
+  .intro .lead { margin-top: 14px; max-width: 58ch; }
+  .top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px 40px; align-items: start; }
+  .panel { border-top: 3px solid var(--mat); padding-top: 14px; }
+  .panel dl { margin: 0 0 22px; display: grid; gap: 12px; }
+  .panel dt { color: var(--muted); font-size: 0.88rem; }
+  .panel dd { margin: 0; font-weight: 600; }
+  .wide { width: 100%; }
+  .sz { font-weight: 400; opacity: 0.85; }
+  @media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); } }
+
+  .body { margin-top: 16px; }
+  .mats { border-collapse: collapse; width: 100%; margin: 6px 0 10px; }
+  .mats th, .mats td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+  .mats thead th { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+  .mats tbody th { font-weight: 600; width: 38%; }
+  @media (max-width: 560px) {
+    .mats thead { display: none; }
+    .mats tr { display: grid; padding-block: 8px; border-bottom: 1px solid var(--rule); }
+    .mats th, .mats td { border: 0; padding: 2px 0; width: auto !important; }
+  }
+  .dl { list-style: none; padding: 0; }
+  .dl li { padding: 10px 0; border-bottom: 1px solid var(--rule); margin: 0; }
+  .dl a { font-weight: 600; }
+
+  .gallery { margin-top: 48px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 18px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--paper-2); }
+  .shots figcaption { margin-top: 8px; }
+
+  .cite { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 16px; background: var(--paper-2); border-radius: 6px; padding: 14px 16px; }
+  .cite p { margin: 0; flex: 1 1 360px; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; font-weight: 600; padding-block: 8px; }
+  pre { background: var(--paper-2); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 0.9rem; }
+</style>
