@@ -1,10 +1,10 @@
 ---
 // Shows the to-scale mat image first. The 3D viewer (about 1 MB) loads only when the visitor asks for it.
-interface Props { image: string; alt: string; glb?: string; title: string }
-const { image, alt, glb, title } = Astro.props;
+interface Props { image: string; alt: string; glb?: string; title: string; orbit?: string }
+const { image, alt, glb, title, orbit } = Astro.props;
 ---
 <figure class="viewer">
-  <div class="stage mat" data-glb={glb ? `/models/${glb}` : undefined} data-title={title}>
+  <div class="stage mat" data-glb={glb ? `/models/${glb}` : undefined} data-title={title} data-orbit={orbit}>
     <img src={`/images/models/${image}`} alt={alt} width="1600" height="1000" fetchpriority="high" />
   </div>
   <figcaption class="cap">
@@ -41,6 +41,7 @@ const { image, alt, glb, title } = Astro.props;
         mv.setAttribute('tone-mapping', 'neutral');
         mv.setAttribute('environment-image', 'neutral');
         mv.setAttribute('interaction-prompt', 'none');
+        if (stage.dataset.orbit) mv.setAttribute('camera-orbit', stage.dataset.orbit);
         stage.querySelector('img').hidden = true;
         stage.appendChild(mv);
         btn.textContent = 'Show picture';

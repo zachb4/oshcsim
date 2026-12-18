@@ -51,6 +51,7 @@ downloads:
   - { label: Print files, host: site, file: oshcsim-new-slug-v1.zip, size: 3 MB }
   - { label: Thingiverse listing, host: thingiverse, url: "https://www.thingiverse.com/thing:0000000" }
 glb: new-slug.glb            # optional 3D preview
+cameraOrbit: 130deg 62deg 95%   # optional starting view of the 3D preview
 image: new-slug.jpg
 imageAlt: Describe the image for someone who cannot see it.
 gallery:                     # optional

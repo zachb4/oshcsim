@@ -11,7 +11,7 @@ version: Top half v6, bottom half v10, spine v2
 updated: 2025-01-17
 authors: [Zach Bromet, Emma Huston, Erick Przybylski, Nicole Werner]
 largestPart: { name: Bottom half, mm: [321, 238, 298] }
-printerBed: Needs a large-format resin printer. The bottom half alone is 321 x 238 x 298 mm; the original was printed on a Phrozen Sonic Mega 8K.
+printerBed: Needs a large-format resin printer. The bottom half alone is 321 x 238 x 298 mm; the original was printed on a Phrozen Sonic Mega 8K. Assembled on its mounts, the simulator measures about 321 x 238 x 385 mm.
 cost:
   printed: About 1,260 cm³ of solid model across three parts. Allowing 20 to 40% for supports and waste, that is roughly 1.7 to 1.9 kg of standard resin, or about $40 to $50.
   other:
@@ -25,8 +25,9 @@ downloads:
   - { label: STEP file of the mounted bottom half, host: drive, url: "https://drive.google.com/drive/folders/1A1caMr1GpQnpSHEjVIO8_GJx2siYOrMv?usp=sharing", size: 419 MB, note: Editable CAD for adapting the mount. }
   - { label: Thingiverse listing, host: thingiverse, url: "https://www.thingiverse.com/thing:6764045" }
 glb: edt.glb
+cameraOrbit: 130deg 62deg 95%
 image: edt.jpg
-imageAlt: Rendering of the clamshell thoracotomy simulator, a full resin ribcage with spine and two mounting rails, on a green cutting mat with a millimetre ruler.
+imageAlt: Rendering of the assembled clamshell thoracotomy simulator on a green cutting mat with a millimetre ruler. A full ribcage lies on its back on slate mounting blocks with the spine underneath, and the upper and lower halves meet only at the sternum.
 gallery:
   - { src: /images/edt/fig1_sliced_lower.jpg, alt: Slicer view of the bottom half with dense support structures, caption: The bottom half in the slicer. Supports are added before printing. }
   - { src: /images/edt/fig2_printed_lower.jpg, alt: The printed bottom half hanging from the build plate with supports still attached, caption: The bottom half just after printing, supports still on. }

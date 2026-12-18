@@ -43,7 +43,7 @@ const jsonld = {
     </header>
 
     <div class="top">
-      <Viewer image={d.image} alt={d.imageAlt} glb={d.glb} title={d.title.toLowerCase()} />
+      <Viewer image={d.image} alt={d.imageAlt} glb={d.glb} title={d.title.toLowerCase()} orbit={d.cameraOrbit} />
       <aside class="panel" aria-label="Key facts">
         <dl>
           <div><dt>Trains</dt><dd>{d.procedure}</dd></div>

@@ -33,6 +33,8 @@ const models = defineCollection({
       note: z.string().optional(),
     })),
     glb: z.string().optional(),          // 3D preview in /public/models
+    cameraOrbit: z.string().optional(),  // starting view of the 3D preview, e.g. "-50deg 62deg auto"
+    cameraOrbit: z.string().optional(),  // starting view of the 3D preview, e.g. "-50deg 62deg auto"
     image: z.string(),                   // catalogue and header image in /public/images/models
     imageAlt: z.string(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string() })).default([]),
