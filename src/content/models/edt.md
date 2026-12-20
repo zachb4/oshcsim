@@ -27,7 +27,7 @@ downloads:
 glb: edt.glb
 cameraOrbit: 130deg 62deg 95%
 image: edt.jpg
-imageAlt: Rendering of the assembled clamshell thoracotomy simulator on a green cutting mat with a millimetre ruler. A full ribcage lies on its back on slate mounting blocks with the spine underneath, and the upper and lower halves meet only at the sternum.
+imageAlt: Rendering of the assembled clamshell thoracotomy simulator on a blue cutting mat with a millimetre ruler. A full ribcage lies on its back on slate mounting blocks with the spine underneath, and the upper and lower halves meet only at the sternum.
 gallery:
   - { src: /images/edt/fig1_sliced_lower.jpg, alt: Slicer view of the bottom half with dense support structures, caption: The bottom half in the slicer. Supports are added before printing. }
   - { src: /images/edt/fig2_printed_lower.jpg, alt: The printed bottom half hanging from the build plate with supports still attached, caption: The bottom half just after printing, supports still on. }

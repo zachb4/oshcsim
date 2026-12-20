@@ -24,7 +24,7 @@ downloads:
   - { label: Print files (8 STL parts, figures and README), host: site, file: oshcsim-evd-trainer-v0.1.zip, size: 2.4 MB }
 glb: evd.glb
 image: evd.jpg
-imageAlt: Rendering of the burr hole and EVD trainer, a skull on a slate base with a pale frontal bone insert and small pegs, on a green cutting mat with a millimetre ruler.
+imageAlt: Rendering of the burr hole and EVD trainer, a skull on a slate base with a pale frontal bone insert and small pegs, on a blue cutting mat with a millimetre ruler.
 gallery:
   - { src: /images/evd/fig1_assembled.jpg, alt: Labelled rendering of the trainer showing the landmark dots on the face and ears, caption: Raised dots mark the nasion, medial canthi, mid-pupil lines and tragus. }
   - { src: /images/evd/fig2_exploded.jpg, alt: Exploded view of the scalp sheet, bone insert, skull cap, gel brain and ventricle tray, caption: The layers inside the trainer. }

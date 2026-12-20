@@ -24,7 +24,7 @@ downloads:
   - { label: Print files (15 STL parts, figures and README), host: site, file: oshcsim-mandible-fracture-v0.1.zip, size: 4.3 MB }
 glb: mandible-fracture.glb
 image: mandible-fracture.jpg
-imageAlt: Rendering of the mandible fracture simulator, a skull's upper jaw and a three-piece lower jaw mounted on a slate base plate, on a green cutting mat with a millimetre ruler.
+imageAlt: Rendering of the mandible fracture simulator, a skull's upper jaw and a three-piece lower jaw mounted on a slate base plate, on a blue cutting mat with a millimetre ruler.
 gallery:
   - { src: /images/mandible-fracture/fig1_assembled.jpg, alt: Labelled rendering of the assembled simulator with face plate, posts, cranial unit and mandible, caption: The assembled simulator. }
   - { src: /images/mandible-fracture/fig2_start_state.jpg, alt: Labelled close-up of the mandible held by elastics with the two fractures open, caption: "Start state: elastics pull the fragments out of line, so reduction is a real step." }

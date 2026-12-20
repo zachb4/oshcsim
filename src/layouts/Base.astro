@@ -37,7 +37,7 @@ const nav = [
     <meta property="og:image" content={ogImage} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#2c6455" />
+    <meta name="theme-color" content="#274c77" />
     <slot name="head" />
     {site.goatcounter && (
       <script data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
@@ -97,18 +97,18 @@ const nav = [
       .top { border-bottom: 1px solid var(--rule); }
       .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 14px; }
       .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ink); }
-      .mark { font-weight: 800; font-size: 1.45rem; letter-spacing: 0.02em; }
+      .mark { color: var(--accent); font-weight: 800; font-size: 1.45rem; letter-spacing: 0.02em; }
       .name { color: var(--muted); font-size: 0.95rem; }
       nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; }
       .bar nav a { color: var(--ink); text-decoration: none; font-weight: 600; padding-block: 10px; display: inline-block; border-bottom: 2px solid transparent; }
       .bar nav a:hover { border-bottom-color: var(--rule); }
-      .bar nav a[aria-current='page'] { border-bottom-color: var(--mat); }
+      .bar nav a[aria-current='page'] { border-bottom-color: var(--accent); }
       @media (max-width: 640px) { .name { display: none; } }
 
       .foot { margin-top: 96px; border-top: 1px solid var(--rule); background: var(--paper-2); }
       .foot .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 24px 40px; padding-block: 40px 56px; }
       .foot ul { flex-direction: column; gap: 8px; }
-      .mark-sm { font-weight: 800; font-size: 1.2rem; margin-bottom: 0.3em; }
+      .mark-sm { color: var(--accent); font-weight: 800; font-size: 1.2rem; margin-bottom: 0.3em; }
       @media (max-width: 760px) { .foot .grid { grid-template-columns: minmax(0, 1fr); } }
     </style>
   </body>
