@@ -28,7 +28,7 @@ const bibtex = d.bibtex ?? `@misc{oshcsim-${model.id},
 }`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.title, description: d.summary, url: pageUrl,
-  license: site.licence.url, author: d.authors.map((n) => ({ '@type': 'Person', name: n })), version: d.version,
+  license: site.license.url, author: d.authors.map((n) => ({ '@type': 'Person', name: n })), version: d.version,
   image: `${site.url}/images/models/${d.image}`, ...(d.source ? { isBasedOn: d.source.url } : {}),
 };
 ---
@@ -52,7 +52,7 @@ const jsonld = {
           <div><dt>Print method</dt><dd>{d.printMethod}</dd></div>
           <div><dt>Largest part</dt><dd>{d.largestPart.name}, {a} x {b} x {c} mm</dd></div>
           <div><dt>Version</dt><dd>{d.version}</dd></div>
-          <div><dt>Licence</dt><dd><a href={site.licence.url}>{site.licence.name}</a></dd></div>
+          <div><dt>License</dt><dd><a href={site.license.url}>{site.license.name}</a></dd></div>
         </dl>
         {primary && (
           <a class="button wide" href={primary.href} data-goatcounter-click={`download-${model.id}-${primary.file ?? primary.host}`} data-goatcounter-title={primary.label}>
@@ -108,7 +108,7 @@ const jsonld = {
         <h2 id="credits">Credits and source</h2>
         <p>Designed by {authors}.</p>
         {d.source && (
-          <p>Derived from <a href={d.source.url}>{d.source.title}</a> on NIH 3D, by {d.source.by}, licensed {d.source.licence}. Changes were made.</p>
+          <p>Derived from <a href={d.source.url}>{d.source.title}</a> on NIH 3D, by {d.source.by}, licensed {d.source.license}. Changes were made.</p>
         )}
 
         <h2 id="cite">How to cite</h2>

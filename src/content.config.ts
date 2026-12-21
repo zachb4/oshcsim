@@ -5,7 +5,7 @@ const models = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/models' }),
   schema: z.object({
     title: z.string(),
-    summary: z.string(),                 // one sentence shown under the title and in the catalogue
+    summary: z.string(),                 // one sentence shown under the title and in the catalog
     procedure: z.string(),               // what it trains, in plain words
     specialties: z.array(z.string()),
     audience: z.string(),
@@ -35,10 +35,10 @@ const models = defineCollection({
     glb: z.string().optional(),          // 3D preview in /public/models
     cameraOrbit: z.string().optional(),  // starting view of the 3D preview, e.g. "-50deg 62deg auto"
     cameraOrbit: z.string().optional(),  // starting view of the 3D preview, e.g. "-50deg 62deg auto"
-    image: z.string(),                   // catalogue and header image in /public/images/models
+    image: z.string(),                   // catalog and header image in /public/images/models
     imageAlt: z.string(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string() })).default([]),
-    source: z.object({ title: z.string(), url: z.string().url(), by: z.string(), licence: z.string() }).optional(),
+    source: z.object({ title: z.string(), url: z.string().url(), by: z.string(), license: z.string() }).optional(),
     citation: z.string().optional(),     // overrides the default "how to cite" text
     bibtex: z.string().optional(),
     todo: z.array(z.string()).default([]), // open questions; not shown on the site

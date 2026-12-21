@@ -57,7 +57,7 @@ imageAlt: Describe the image for someone who cannot see it.
 gallery:                     # optional
   - { src: /images/new-slug/photo1.jpg, alt: What the photo shows, caption: Short caption. }
 source:                      # optional, for models derived from someone else's scan
-  { title: "Scan name (3DPX-000000)", url: "https://3d.nih.gov/entries/3DPX-000000", by: Author, licence: CC BY 4.0 }
+  { title: "Scan name (3DPX-000000)", url: "https://3d.nih.gov/entries/3DPX-000000", by: Author, license: CC BY 4.0 }
 todo: [Anything still to confirm. Not shown on the site.]
 ---
 ```
@@ -90,6 +90,6 @@ npm run dev      # http://localhost:4321
 npm run build    # writes the finished site to dist/
 ```
 
-## Licences
+## Licenses
 
 Models, images and documents: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Website code: MIT (see `LICENSE`).
