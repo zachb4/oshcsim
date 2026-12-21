@@ -1,6 +1,6 @@
 ---
 title: Burr hole and EVD trainer
-summary: A skull with landmark markers, a replaceable frontal bone insert and a gel brain over two fluid-filled targets, for practising freehand external ventricular drain placement.
+summary: A skull with landmark markers, a replaceable frontal bone insert and a gel brain over two fluid-filled targets, for practicing freehand external ventricular drain placement.
 procedure: Burr hole and external ventricular drain (EVD) placement
 specialties: [Neurosurgery, Critical care, Emergency medicine]
 audience: Neurosurgery residents, and emergency and critical care trainees learning the steps, with an instructor.
@@ -18,18 +18,18 @@ cost:
   other:
     - { item: "Rubber bands, size #32 (3 in x 1/8 in)", note: Two per setup. Same box as the mandible simulator. }
     - { item: Platinum-cure silicone, Shore 10A, note: About 90 mL per scalp sheet; a sheet lasts several learners. }
-    - { item: Unflavoured gelatin, note: About 15 g per brain cap. }
-    - { item: "Plastic wrap, food colouring, small water balloons (optional)", note: Dura, ventricle fluid and pressurised targets. }
+    - { item: Unflavored gelatin, note: About 15 g per brain cap. }
+    - { item: "Plastic wrap, food coloring, small water balloons (optional)", note: Dura, ventricle fluid and pressurized targets. }
 downloads:
   - { label: Print files (8 STL parts, figures and README), host: site, file: oshcsim-evd-trainer-v0.1.zip, size: 2.4 MB }
 glb: evd.glb
 image: evd.jpg
-imageAlt: Rendering of the burr hole and EVD trainer, a skull on a slate base with a pale frontal bone insert and small pegs, on a blue cutting mat with a millimetre ruler.
+imageAlt: Rendering of the burr hole and EVD trainer, a skull on a slate base with a pale frontal bone insert and small pegs, on a blue cutting mat with a millimeter ruler.
 gallery:
-  - { src: /images/evd/fig1_assembled.jpg, alt: Labelled rendering of the trainer showing the landmark dots on the face and ears, caption: Raised dots mark the nasion, medial canthi, mid-pupil lines and tragus. }
+  - { src: /images/evd/fig1_assembled.jpg, alt: Labeled rendering of the trainer showing the landmark dots on the face and ears, caption: Raised dots mark the nasion, medial canthi, mid-pupil lines and tragus. }
   - { src: /images/evd/fig2_exploded.jpg, alt: Exploded view of the scalp sheet, bone insert, skull cap, gel brain and ventricle tray, caption: The layers inside the trainer. }
   - { src: /images/evd/fig3_cutaway.jpg, alt: Cut-away through the loaded trainer with a catheter entering a ventricle well, caption: "A catheter on the landmark line reaches the well 45 to 67 mm below the skull surface." }
-source: { title: "Skull (3DPX-002548)", url: "https://3d.nih.gov/entries/3DPX-002548", by: nevitdilmen, licence: CC BY 4.0 }
+source: { title: "Skull (3DPX-002548)", url: "https://3d.nih.gov/entries/3DPX-002548", by: nevitdilmen, license: CC BY 4.0 }
 todo:
   - Test-print one set; bench-test balloon mode.
   - Export the assembly and use guides as PDFs and add them to the download.
@@ -44,7 +44,7 @@ The trainer covers freehand frontal EVD placement from start to finish: marking 
 
 1. **Print** the reusable lower skull, skull cap, base and brain tray once, and a bone insert for every two learners. The insert has solid skins over a sparse core, so drilling feels hard, soft, then hard.
 2. **Cast** a 5 mm silicone scalp sheet and a gelatin brain cap in the printed molds.
-3. **Load the targets**: fill the two wells with coloured water, or seat a small water balloon in each for fluid that returns under pressure.
+3. **Load the targets**: fill the two wells with colored water, or seat a small water balloon in each for fluid that returns under pressure.
 4. **Close the skull** with two #32 rubber bands, press in the bone insert with plastic wrap underneath as dura, and hook the scalp sheet over its four pegs.
 
 The full assembly and use guides will be added to the download.

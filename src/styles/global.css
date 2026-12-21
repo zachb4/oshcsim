@@ -1,7 +1,7 @@
 /* OSHCS design tokens
    Palette: Platinum #E7ECEF, Dusk Blue #274C77, Steel Blue #6096BA, Icy Blue #A3CEF1,
    Grey Olive #8B8C89. Shades marked "derived" are darker or lighter steps of those five,
-   used where text needs more contrast than the palette colour gives.
+   used where text needs more contrast than the palette color gives.
    Paper and ink are quiet; the one loud element is the Dusk Blue self-healing cutting mat
    that every model sits on. Mat images are rendered to scale (10 mm grid). */
 :root {

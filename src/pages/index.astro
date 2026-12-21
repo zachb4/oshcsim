@@ -5,12 +5,12 @@ import ModelRow from '../components/ModelRow.astro';
 import { site } from '../data/site';
 const models = (await getCollection('models', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base description="Free, open-source 3D-printable simulation models for practising high-stakes procedures, with print files, setup notes and material costs." current="home">
+<Base description="Free, open-source 3D-printable simulation models for practicing high-stakes procedures, with print files, setup notes and material costs." current="home">
   <section class="hero">
     <div class="wrap layout">
       <div class="copy">
         <h1>Print your own procedure trainers</h1>
-        <p class="lead">Free, open-source 3D models for practising rare, high-stakes procedures, at a fraction of the cost of commercial simulators.</p>
+        <p class="lead">Free, open-source 3D models for practicing rare, high-stakes procedures, at a fraction of the cost of commercial simulators.</p>
         <p class="muted">Download the files, print them on your own printer and set them up with everyday materials. Each model page lists what it trains, what it costs and how to put it together.</p>
         <div class="actions">
           <a class="button" href="/models/">Browse the models</a>
@@ -19,13 +19,13 @@ const models = (await getCollection('models', ({ data }) => !data.draft)).sort((
       </div>
       <figure class="plate">
         <img class="mat" src="/images/home-mat.jpg" width="1920" height="1320" fetchpriority="high"
-          alt="All five models laid out on a blue cutting mat with a millimetre ruler, at the same scale: the full clamshell thoracotomy ribcage, the chest reopening model, the small cric tracheas, the mandible fracture simulator and the burr hole and EVD skull." />
+          alt="All five models laid out on a blue cutting mat with a millimeter ruler, at the same scale: the full clamshell thoracotomy ribcage, the chest reopening model, the small cric tracheas, the mandible fracture simulator and the burr hole and EVD skull." />
         <figcaption class="muted small">Every model at the same scale on a 10 mm grid.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="wrap catalogue" aria-labelledby="models-h">
+  <section class="wrap catalog" aria-labelledby="models-h">
     <div class="head">
       <h2 id="models-h">Models</h2>
       <p class="muted">{models.length} models so far. Prototypes are new designs that have not been test-printed yet.</p>
@@ -64,7 +64,7 @@ const models = (await getCollection('models', ({ data }) => !data.draft)).sort((
   .plate figcaption { margin-top: 10px; }
   @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .copy h1 { max-width: 16ch; } }
 
-  .catalogue { margin-top: 48px; }
+  .catalog { margin-top: 48px; }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 12px; }
   .head p { margin: 0; }
 

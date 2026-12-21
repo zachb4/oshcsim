@@ -18,7 +18,7 @@ downloads:
   - { label: Print files (standard and wide tracheas), host: site, file: oshcsim-cric-trachea-v1.zip, size: 70 KB }
 glb: cric.glb
 image: cric.jpg
-imageAlt: Rendering of the standard and wide replacement tracheas, two short tubes with an opening at the front, on a blue cutting mat with a millimetre ruler.
+imageAlt: Rendering of the standard and wide replacement tracheas, two short tubes with an opening at the front, on a blue cutting mat with a millimeter ruler.
 todo:
   - Which trainer does the trachea fit, and what is the wide version for?
   - Print method and material.

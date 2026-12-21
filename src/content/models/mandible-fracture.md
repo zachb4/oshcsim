@@ -1,6 +1,6 @@
 ---
 title: Mandible fracture simulator
-summary: A jaw with pre-fractured, replaceable lower segments on an elastic suspension, for practising arch bars, maxillomandibular fixation and intraoral plating.
+summary: A jaw with pre-fractured, replaceable lower segments on an elastic suspension, for practicing arch bars, maxillomandibular fixation and intraoral plating.
 procedure: Arch bars, maxillomandibular fixation (MMF) and ORIF plating
 specialties: [Oral and maxillofacial surgery, Otolaryngology, Plastic surgery]
 audience: Residents and students learning mandible fracture repair, with an instructor.
@@ -24,12 +24,12 @@ downloads:
   - { label: Print files (15 STL parts, figures and README), host: site, file: oshcsim-mandible-fracture-v0.1.zip, size: 4.3 MB }
 glb: mandible-fracture.glb
 image: mandible-fracture.jpg
-imageAlt: Rendering of the mandible fracture simulator, a skull's upper jaw and a three-piece lower jaw mounted on a slate base plate, on a blue cutting mat with a millimetre ruler.
+imageAlt: Rendering of the mandible fracture simulator, a skull's upper jaw and a three-piece lower jaw mounted on a slate base plate, on a blue cutting mat with a millimeter ruler.
 gallery:
-  - { src: /images/mandible-fracture/fig1_assembled.jpg, alt: Labelled rendering of the assembled simulator with face plate, posts, cranial unit and mandible, caption: The assembled simulator. }
-  - { src: /images/mandible-fracture/fig2_start_state.jpg, alt: Labelled close-up of the mandible held by elastics with the two fractures open, caption: "Start state: elastics pull the fragments out of line, so reduction is a real step." }
+  - { src: /images/mandible-fracture/fig1_assembled.jpg, alt: Labeled rendering of the assembled simulator with face plate, posts, cranial unit and mandible, caption: The assembled simulator. }
+  - { src: /images/mandible-fracture/fig2_start_state.jpg, alt: Labeled close-up of the mandible held by elastics with the two fractures open, caption: "Start state: elastics pull the fragments out of line, so reduction is a real step." }
   - { src: /images/mandible-fracture/fig3_gingiva_mold.jpg, alt: The gingiva mold empty and with the mandible segments seated, caption: The printed mold for casting the silicone gum layer. }
-source: { title: "Skull (3DPX-002548)", url: "https://3d.nih.gov/entries/3DPX-002548", by: nevitdilmen, licence: CC BY 4.0 }
+source: { title: "Skull (3DPX-002548)", url: "https://3d.nih.gov/entries/3DPX-002548", by: nevitdilmen, license: CC BY 4.0 }
 todo:
   - Test-print one set and adjust clearances.
   - Export the assembly and use guides as PDFs and add them to the download.
